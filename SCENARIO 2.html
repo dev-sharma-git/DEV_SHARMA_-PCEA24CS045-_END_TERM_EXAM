@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Blog</title>
+
+<style>
+:root {
+    --bg: #f3f4fa;
+    --text: #222;
+    --card: white;
+    --accent: #4776c5;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial;
+    padding: 20px;
+}
+
+.card {
+    background: var(--card);
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #ccc;
+}
+
+h3 {
+    color: var(--accent);
+}
+
+button {
+    padding: 10px 20px;
+    cursor: pointer;
+    border: 1px solid var(--accent);
+    border-radius: 20px;
+    color: var(--accent);
+    background: var(--card);
+}
+
+body.dark {
+    --bg: #11151f;
+    --text: white;
+    --card: #20283a;
+    --accent: #82aaff;
+}
+</style>
+</head>
+
+<body>
+
+<h2>My Blog</h2>
+
+<button id="toggle">Dark mode</button>
+
+<div class="card">
+    <h3>Learning HTML the Easy Way</h3>
+    <p>12 Nov 2026 • 3 min read</p>
+    <p>HTML gives structure to a web page. Start with headings,
+    paragraphs and lists, then slowly add images and links.</p>
+</div>
+
+<div class="card">
+    <h3>Why CSS Variables Are Useful</h3>
+    <p>8 Nov 2026 • 4 min read</p>
+    <p>With CSS variables you can change the colours of a
+    whole website by editing only a few lines.</p>
+</div>
+
+<script>
+let btn = document.getElementById("toggle");
+
+// Load saved theme
+if(localStorage.getItem("theme") === "dark") {
+    document.body.classList.add("dark");
+}
+
+function updateButton() {
+    btn.innerText = document.body.classList.contains("dark")
+    ? "Light mode" : "Dark mode";
+}
+
+updateButton();
+
+btn.onclick = function() {
+    document.body
